@@ -1,0 +1,35 @@
+// Device class
+class Device {
+    private String name;
+
+    Device(String name) {
+        this.name = name;
+    }
+
+    public void reset() {
+        System.out.println(name + " is reset.");
+    }
+}
+
+// Helper class with static method
+class DeviceHelper {
+    public static void resetAllDevices(Device[] devices) {
+        for (Device d : devices) {
+            d.reset();
+        }
+    }
+}
+
+// Main class to test
+public class Main {
+    public static void main(String[] args) {
+        Device d1 = new Device("Mobile");
+        Device d2 = new Device("Laptop");
+        Device d3 = new Device("Tablet");
+
+        Device[] devices = {d1, d2, d3};
+
+        // Call static helper method
+        DeviceHelper.resetAllDevices(devices);
+    }
+}
